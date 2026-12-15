@@ -22,8 +22,7 @@ echo === PUSH ===
 git branch -M main
 git push -u origin main
 echo === SECRETS ===
-gh secret set FTP_USER -b"if0_43670119" -R vieng1804/iris-invite
-gh secret set FTP_PASS -b"Ice18041993" -R vieng1804/iris-invite
+echo FTP_USER and FTP_PASS stay in GitHub Actions secrets, not in this file.
 echo === PAGES ===
 gh api repos/vieng1804/iris-invite/pages -X POST -f build_type=legacy -f source[branch]=main -f source[path]=/ 2>pages_out.txt
 type pages_out.txt

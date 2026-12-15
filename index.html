@@ -2075,18 +2075,29 @@
       wishSubmit.disabled = false;
     });
 
-    const wishesUrl = /^(localhost|127\.0\.0\.1)$/i.test(location.hostname)
-      ? "/api/wishes"
-      : /lovestoblog\.com$/i.test(location.hostname)
-        ? "api/wishes.php"
-        : "https://iris.lovestoblog.com/api/wishes.php";
+    const wishesUrl = /lovestoblog\.com$/i.test(location.hostname)
+      ? "api/wishes.php"
+      : "api/wishes";
 
     async function loadWishes() {
       try {
-        const response = await fetch(wishesUrl);
+        const response = await fetch(wishesUrl, { cache: "no-store" });
         if (!response.ok) throw new Error("load");
-        renderWishes(await response.json());
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error("load");
+        renderWishes(data);
       } catch (error) {
+        try {
+          const archived = await fetch("wishes.json", { cache: "no-store" });
+          if (archived.ok) {
+            const data = await archived.json();
+            if (Array.isArray(data) && data.length) {
+              renderWishes(data);
+              showWishNote("ເປີດບັດຜ່ານເຊີບເວີ ຄຳອວຍພອນຈຶ່ງຈະສະແດງໃຫ້ທຸກຄົນເຫັນຮ່ວມກັນ");
+              return;
+            }
+          }
+        } catch (ignore) {}
         renderWishes([]);
         showWishNote("ເປີດບັດຜ່ານເຊີບເວີ ຄຳອວຍພອນຈຶ່ງຈະສະແດງໃຫ້ທຸກຄົນເຫັນຮ່ວມກັນ");
       }
@@ -2096,6 +2107,7 @@
       event.preventDefault();
       if (slipBusy) return;
       wishSubmit.disabled = true;
+      let note = "ສົ່ງບໍ່ໄດ້ ລອງອີກຄັ້ງ";
       try {
         const payload = {
           name: wishForm.name.value,
@@ -2110,13 +2122,16 @@
           body: JSON.stringify(payload)
         });
         const data = await response.json();
-        if (!response.ok) throw new Error(data.error || "save");
+        if (!response.ok) {
+          note = data.error || note;
+          throw new Error(note);
+        }
         wishForm.reset();
         clearSlip();
         showWishNote("ສົ່ງແລ້ວ ທຸກຄົນເຫັນຄຳອວຍພອນນີ້ໄດ້");
         renderWishes(data);
       } catch (error) {
-        showWishNote("ສົ່ງບໍ່ໄດ້ ລອງອີກຄັ້ງ");
+        showWishNote(note);
       }
       wishSubmit.disabled = false;
     });

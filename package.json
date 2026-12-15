@@ -1,0 +1,18 @@
+{
+  "name": "iris-invite",
+  "private": true,
+  "scripts": {
+    "stage": "node scripts/stage-public.mjs",
+    "dev": "node scripts/stage-public.mjs && next dev --hostname 127.0.0.1 --port 3210",
+    "build": "node scripts/stage-public.mjs && next build && node scripts/migrate.mjs",
+    "start": "next start --hostname 127.0.0.1 --port 3210",
+    "test": "node --test test/wishes.test.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.14",
+    "next": "^15.5.7",
+    "pg": "^8.16.3",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  }
+}

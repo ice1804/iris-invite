@@ -1,4 +1,8 @@
 node_modules/
+.next/
+.pglite/
+public/images/
+public/invitation.html
 .DS_Store
 Thumbs.db
 data/wishes.json

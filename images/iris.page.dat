@@ -1171,7 +1171,7 @@
               <p class="when-en">December 2026</p>
             </div>
           </div>
-          <p class="glance"><strong>17:00 ໂມງ</strong> · ວັນເສົາ</p>
+          <p class="glance"><strong>ເລີ່ມ 16:00 ໂມງເປັນຕົ້ນໄປ</strong> · ວັນເສົາ</p>
           <div class="hero-cta">
             <a class="btn" href="#details">ເບິ່ງລາຍລະອຽດ</a>
             <a class="btn secondary" href="#place">ນຳທາງໄປງານ</a>
@@ -1215,7 +1215,7 @@
           </div>
           <div class="row">
             <span>ເວລາງານ</span>
-            <strong>17:00 ໂມງ<em>ຕອນແລງ · ເວລາລາວ</em></strong>
+            <strong>ເລີ່ມ 16:00 ໂມງເປັນຕົ້ນໄປ<em>ຕອນບ່າຍ · ເວລາລາວ</em></strong>
           </div>
           <div class="row">
             <span>ຊື່</span>
@@ -1459,7 +1459,7 @@
   {
     "parents": "",
     "ceremonyDate": "19 ທັນວາ 2026 (ວັນເສົາ)",
-    "ceremonyTime": "17:00 ໂມງ",
+    "ceremonyTime": "ເລີ່ມ 16:00 ໂມງເປັນຕົ້ນໄປ",
     "venue": "2JCC+G22 ວຽງຈັນ",
     "address": "18.021274, 102.620006",
     "mapUrl": "https://maps.app.goo.gl/yAFuGQFJcfxgCpQE7"
@@ -1500,7 +1500,7 @@
         "ນ. ພອນໄພລິນ ພອນປະເສີດ (ໄອລິສ)",
         "",
         "ງານວັນທີ 19 ທັນວາ 2026 (ວັນເສົາ)",
-        "ເວລາ 17:00 ໂມງ",
+        "ເວລາ ເລີ່ມ 16:00 ໂມງເປັນຕົ້ນໄປ",
         "",
         "ເກີດວັນທີ 10 ພະຈິກ 2026 (ວັນອັງຄານ)",
         "ເວລາ 14:44 ໂມງ",
@@ -2077,7 +2077,9 @@
 
     const wishesUrl = /^(localhost|127\.0\.0\.1)$/i.test(location.hostname)
       ? "/api/wishes"
-      : "api/wishes.php";
+      : /lovestoblog\.com$/i.test(location.hostname)
+        ? "api/wishes.php"
+        : "https://iris.lovestoblog.com/api/wishes.php";
 
     async function loadWishes() {
       try {

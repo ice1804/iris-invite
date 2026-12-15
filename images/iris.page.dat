@@ -1171,7 +1171,7 @@
               <p class="when-en">December 2026</p>
             </div>
           </div>
-          <p class="glance"><strong>ເລີ່ມ 16:00 ໂມງເປັນຕົ້ນໄປ</strong> · ວັນເສົາ</p>
+          <p class="glance"><strong>ເລີ່ມ 16:00</strong> · ວັນເສົາ</p>
           <div class="hero-cta">
             <a class="btn" href="#details">ເບິ່ງລາຍລະອຽດ</a>
             <a class="btn secondary" href="#place">ນຳທາງໄປງານ</a>
@@ -1215,7 +1215,7 @@
           </div>
           <div class="row">
             <span>ເວລາງານ</span>
-            <strong>ເລີ່ມ 16:00 ໂມງເປັນຕົ້ນໄປ<em>ຕອນບ່າຍ · ເວລາລາວ</em></strong>
+            <strong>ເລີ່ມ 16:00<em>ຕອນແລງ · ເວລາລາວ</em></strong>
           </div>
           <div class="row">
             <span>ຊື່</span>
@@ -1459,7 +1459,7 @@
   {
     "parents": "",
     "ceremonyDate": "19 ທັນວາ 2026 (ວັນເສົາ)",
-    "ceremonyTime": "ເລີ່ມ 16:00 ໂມງເປັນຕົ້ນໄປ",
+    "ceremonyTime": "ເລີ່ມ 16:00",
     "venue": "2JCC+G22 ວຽງຈັນ",
     "address": "18.021274, 102.620006",
     "mapUrl": "https://maps.app.goo.gl/yAFuGQFJcfxgCpQE7"
@@ -1500,7 +1500,7 @@
         "ນ. ພອນໄພລິນ ພອນປະເສີດ (ໄອລິສ)",
         "",
         "ງານວັນທີ 19 ທັນວາ 2026 (ວັນເສົາ)",
-        "ເວລາ ເລີ່ມ 16:00 ໂມງເປັນຕົ້ນໄປ",
+        "ເວລາ ເລີ່ມ 16:00",
         "",
         "ເກີດວັນທີ 10 ພະຈິກ 2026 (ວັນອັງຄານ)",
         "ເວລາ 14:44 ໂມງ",

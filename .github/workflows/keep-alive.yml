@@ -1,0 +1,80 @@
+name: Keep InfinityFree alive
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+jobs:
+  heal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build embedded index.php
+        shell: pwsh
+        run: ./build-embedded.ps1
+
+      - name: Heal remote if empty/missing
+        env:
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+        run: |
+          set -e
+          python3 <<'PY'
+          import ftplib, os, sys
+          user=os.environ["FTP_USER"]
+          pw=os.environ["FTP_PASS"]
+          host="ftpupload.net"
+          files=[
+            ("index.php","index.php"),
+            ("api/wishes.php","api/wishes.php"),
+            (".htaccess",".htaccess"),
+            ("iris.page.gz","iris.page.gz"),
+          ]
+          # also sync plain html as helper
+          files.append(("index.html","index.html"))
+
+          def size(ftp, name):
+            try:
+              return ftp.size(name)
+            except Exception:
+              return None
+
+          ftp=ftplib.FTP()
+          ftp.connect(host,21,timeout=60)
+          ftp.login(user,pw)
+          ftp.set_pasv(True)
+          ftp.cwd("htdocs")
+          healed=False
+          for local, remote in files:
+            if not os.path.isfile(local):
+              print("skip missing", local)
+              continue
+            local_size=os.path.getsize(local)
+            remote_size=size(ftp, remote)
+            need = remote_size is None or remote_size < max(100, int(local_size*0.5))
+            print(f"check {remote}: remote={remote_size} local={local_size} need={need}")
+            if not need:
+              continue
+            # ensure dir
+            if "/" in remote:
+              parts=remote.split("/")[:-1]
+              path=""
+              for p in parts:
+                path = f"{path}/{p}" if path else p
+                try:
+                  ftp.mkd(path)
+                except Exception:
+                  pass
+            with open(local,"rb") as f:
+              ftp.storbinary(f"STOR {remote}", f)
+            got=size(ftp, remote)
+            print(f"uploaded {remote} -> {got}")
+            if got != local_size:
+              print("VERIFY FAIL", remote, got, local_size)
+              sys.exit(1)
+            healed=True
+          ftp.quit()
+          print("done healed="+str(healed))
+          PY

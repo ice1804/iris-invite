@@ -1,0 +1,22 @@
+Options -Indexes
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^index\.html$ index.php [L]
+  RewriteRule ^$ index.php [L]
+  RewriteRule ^data(/|$) - [F,L]
+  RewriteRule ^slips(/|$) - [F,L]
+  RewriteRule ^wishes\.json$ - [F,L]
+  RewriteRule ^server\.js$ - [F,L]
+  RewriteRule ^_iris_heal\.php$ - [F,L]
+  RewriteRule ^iris\.backup$ - [F,L]
+  RewriteRule ^iris\.page\.gz$ - [F,L]
+  RewriteRule ^images/iris\.page\.dat$ - [F,L]
+  RewriteRule ^build-embedded\.ps1$ - [F,L]
+  RewriteRule ^deploy\.ps1$ - [F,L]
+</IfModule>
+
+<FilesMatch "^(wishes\.json|server\.js|iris\.backup|iris\.page\.gz|_iris_heal\.php|deploy\.ps1|build-embedded\.ps1)$">
+  Require all denied
+</FilesMatch>

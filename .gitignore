@@ -11,9 +11,12 @@ deploy.local.ps1
 _deploy_ftp.py
 _iris_heal.php
 _run_deploy.bat
+_setup_github.bat
 _upload_gz.bat
 _upload_one.ps1
 _ftp_size.ps1
 _ftp_list.txt
+pages_out.txt
+pages_get.txt
 .netrc
 .netrc.ftp

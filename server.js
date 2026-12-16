@@ -247,7 +247,10 @@ function onRequest(request, response) {
     return;
   }
   const relative = decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname);
-  const filePath = path.normalize(path.join(root, relative));
+  let filePath = path.normalize(path.join(root, relative));
+  if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+    filePath = path.join(filePath, "index.html");
+  }
   const slipsRoot = slipsDir.toLowerCase();
   const lowerFile = filePath.toLowerCase();
   const hidden = lowerFile === wishesFile.toLowerCase();

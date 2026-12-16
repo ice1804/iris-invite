@@ -12,11 +12,68 @@
   <meta property="og:image" content="images/iris-hero.jpg">
   <meta property="og:type" content="website">
   <title>ໄອລິສ · ບັດເຊີນງານສູ່ຂວັນ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Noto+Sans+Lao+Looped:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/iris-hero.jpg" fetchpriority="high">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23c42b6a' d='M32 54s-18-11-24-22C4 24 8 14 18 14c6 0 10 4 14 9 4-5 8-9 14-9 10 0 14 10 10 18-6 11-24 22-24 22z'/%3E%3C/svg%3E">
   <style>
+    /* Self-hosted OFL fonts. The Chinese face used for the language switch is only the two characters 中文; the full Chinese face loads on the Chinese page. */
+    @font-face {
+      font-family: "Noto Sans SC";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("fonts/noto-sans-sc-switch-700.woff2") format("woff2");
+      unicode-range: U+4E2D, U+6587;
+    }
+    @font-face {
+      font-family: "Noto Sans Lao Looped";
+      font-style: normal;
+      font-weight: 400 900;
+      font-stretch: 100%;
+      font-display: swap;
+      src: url("fonts/noto-sans-lao-looped-lao.woff2") format("woff2");
+      unicode-range: U+0E81-0EDF, U+200C-200D, U+25CC;
+    }
+    @font-face {
+      font-family: "Noto Sans Lao Looped";
+      font-style: normal;
+      font-weight: 400 900;
+      font-stretch: 100%;
+      font-display: swap;
+      src: url("fonts/noto-sans-lao-looped-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Nunito";
+      font-style: normal;
+      font-weight: 500 800;
+      font-display: swap;
+      src: url("fonts/nunito-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Cormorant Garamond";
+      font-style: normal;
+      font-weight: 500 700;
+      font-display: swap;
+      src: url("fonts/cormorant-garamond-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Great Vibes";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/great-vibes-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("fonts/noto-sans-sc.woff2") format("woff2");
+      unicode-range: U+20, U+2c, U+2e, U+30-3a, U+41-46, U+48-49, U+4c-53, U+56-57, U+59, U+61-65, U+68-69, U+6b-70, U+72-76, U+7b, U+7d-7e, U+b7, U+ea5, U+eaa, U+ead, U+eb4, U+ec4, U+2026, U+2665, U+3001-3002, U+4e00, U+4e07, U+4e09-4e0b, U+4e2a, U+4e2d, U+4e3a, U+4e3e, U+4e50, U+4e8c, U+4e8e, U+4eab, U+4eba, U+4ece, U+4ee5, U+4eea, U+4f1a, U+4f20, U+4f53, U+503e, U+505c, U+5065, U+514b, U+5154, U+5165, U+5168, U+516c-516d, U+5173, U+518d, U+5199, U+51fa, U+5206, U+522b, U+5230, U+5236, U+524d, U+529e, U+52a0-52a1, U+52a8, U+5305, U+5341, U+5348, U+5355, U+5373, U+5385, U+53c2, U+53d1, U+53d6, U+53ef, U+540d-540e, U+548c, U+5566, U+559c, U+55b5, U+5668, U+56f4, U+56fe, U+5728, U+5730, U+57fa, U+586b, U+590d, U+5927, U+5929, U+5931, U+5988, U+59cb, U+59d3, U+5b50, U+5b57, U+5b83, U+5bb6, U+5bfc, U+5c06, U+5c0f, U+5c3e, U+5c4f, U+5c81, U+5df2, U+5df4, U+5e55, U+5e74, U+5e78, U+5eb7, U+5f00, U+5f0f, U+5f3a, U+5f80, U+5feb, U+60a8, U+60c5, U+6211, U+6216, U+622a, U+624b, U+624d, U+6253, U+626b, U+62a5, U+62d6, U+62e9, U+62f4, U+631d, U+6320, U+63a5, U+63cf, U+6447, U+64ad, U+653e, U+6587, U+659c, U+65a4, U+65e0, U+65e5, U+65f6, U+661f, U+663e, U+666e, U+6682, U+6708-6709, U+670d, U+671f, U+6761, U+6765, U+67e5, U+67ec, U+6b21-6b22, U+6b63, U+6bcd, U+6c38, U+6c6a, U+6ca1, U+6cbf, U+6cd5, U+6ee1, U+70b9, U+7167, U+7231, U+7236, U+7238, U+7247, U+72d7, U+732b, U+73a9, U+751f, U+7528, U+7684, U+76f4, U+770b, U+7740, U+7801, U+793a, U+793c, U+795d, U+798f, U+7ad9, U+7b2c, U+7c98, U+7ebf, U+7ed1, U+7ed9, U+7ef4, U+7f51, U+8001, U+804a, U+80fd, U+822a, U+83dc, U+88ab, U+89c6, U+89d2, U+89e6, U+8a00, U+8bc6, U+8bd5, U+8bda, U+8be6, U+8bed, U+8bf7, U+8bfb, U+8c28, U+8c61, U+8d25-8d26, U+8d34, U+8d70, U+8e66, U+8eab, U+8f6c, U+8f7b, U+8f93, U+8fc7, U+8fce, U+8fd1, U+8fd8-8fd9, U+8fdc, U+9001, U+9009, U+9017, U+901a, U+9080, U+90fd, U+91cc-91cd, U+91d1, U+957f, U+95ed, U+95f4, U+9644, U+97f3, U+9875, U+9891, U+989d, U+9910, U+9996, U+9f84, U+ff08-ff09, U+ff0c, U+ff1a;
+    }
     :root {
       --ivory: #fff7f5;
       --paper: #ffffff;
@@ -1279,7 +1336,7 @@
               <circle cx="32" cy="8" r="2" fill="#e21878"></circle>
             </svg>
             <div class="arch">
-              <img src="images/iris-hero.jpg" alt="ບັດນ້ອງໄອລິສ" data-i18n-alt="heroAlt">
+              <img src="images/iris-hero.jpg" width="889" height="731" alt="ບັດນ້ອງໄອລິສ" data-i18n-alt="heroAlt" fetchpriority="high">
             </div>
           </figure>
           <a class="gift-float" href="#gift" data-i18n="giftFloat">ອວຍພອນມັດແຂນ ໄອລິສ</a>
@@ -1355,7 +1412,7 @@
       <div class="gift-box" id="gift">
         <h3 data-i18n="giftTitle">ໂອນເງິນມັດແຂນ</h3>
         <p data-i18n="giftText">ສະແກນ QR ເພື່ອໂອນເງິນມັດແຂນໃຫ້ນ້ອງໄອລິສ</p>
-        <img class="gift-qr" src="images/gift-qr.png" alt="LAO QR ສຳລັບໂອນເງິນມັດແຂນ" data-i18n-alt="giftAlt">
+        <img class="gift-qr" src="images/gift-qr.png" width="287" height="283" alt="LAO QR ສຳລັບໂອນເງິນມັດແຂນ" data-i18n-alt="giftAlt" loading="lazy" decoding="async">
       </div>
       <form class="wish-form" id="wish-form">
         <label for="wish-name" data-i18n="wishNameLabel">ຊື່ຜູ້ອວຍພອນ</label>
@@ -1401,21 +1458,21 @@
       <p class="caption" data-i18n="photosCaption">ແຕະທີ່ຮູບເພື່ອເບິ່ງຂະໜາດໃຫຍ່</p>
       <div class="features">
         <button class="shot wide" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.14.jpeg" aria-label="ເບິ່ງຮູບຄົບ 1 ເດືອນ" data-i18n-aria="photoMonthAria">
-          <img src="images/WhatsApp Image 2026-12-11 at 11.16.14.jpeg" alt="ນ້ອງໄອລິສ ຄົບ 1 ເດືອນ" data-i18n-alt="photoMonthAlt">
+          <img src="images/WhatsApp Image 2026-12-11 at 11.16.14.jpeg" alt="ນ້ອງໄອລິສ ຄົບ 1 ເດືອນ" data-i18n-alt="photoMonthAlt" loading="lazy" decoding="async">
         </button>
         <button class="shot" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.15.jpeg" aria-label="ເບິ່ງຮູບຄອບຄົວ" data-i18n-aria="photoFamilyAria">
-          <img src="images/WhatsApp Image 2026-12-11 at 11.16.15.jpeg" alt="ນ້ອງໄອລິສ ກັບພໍ່ແມ່" data-i18n-alt="photoFamilyAlt">
+          <img src="images/WhatsApp Image 2026-12-11 at 11.16.15.jpeg" alt="ນ້ອງໄອລິສ ກັບພໍ່ແມ່" data-i18n-alt="photoFamilyAlt" loading="lazy" decoding="async">
         </button>
       </div>
       <div class="mosaic">
-        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.19.jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.19.jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt"></button>
-        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.18 (1).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.18 (1).jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt"></button>
-        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.18 (2).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.18 (2).jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt"></button>
-        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.18.jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.18.jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt"></button>
-        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.20 (1).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.20 (1).jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt"></button>
-        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.19 (1).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.19 (1).jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt"></button>
-        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.19 (2).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.19 (2).jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt"></button>
-        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.26.jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.26.jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt" style="object-position: center 68%"></button>
+        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.19.jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.19.jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt" loading="lazy" decoding="async"></button>
+        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.18 (1).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.18 (1).jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt" loading="lazy" decoding="async"></button>
+        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.18 (2).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.18 (2).jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt" loading="lazy" decoding="async"></button>
+        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.18.jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.18.jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt" loading="lazy" decoding="async"></button>
+        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.20 (1).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.20 (1).jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt" loading="lazy" decoding="async"></button>
+        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.19 (1).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.19 (1).jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt" loading="lazy" decoding="async"></button>
+        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.19 (2).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.19 (2).jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt" loading="lazy" decoding="async"></button>
+        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.26.jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.26.jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt" style="object-position: center 68%" loading="lazy" decoding="async"></button>
       </div>
 
       <div class="section-head subhead" id="videos">
@@ -1424,7 +1481,7 @@
       </div>
       <div class="video-grid">
         <figure class="video-card">
-          <video controls playsinline preload="metadata" src="images/WhatsApp Video 2026-12-11 at 11.20.13.mp4"></video>
+          <video controls playsinline preload="none" data-poster="images/iris-video-poster.jpg" src="images/WhatsApp Video 2026-12-11 at 11.20.13.mp4"></video>
         </figure>
       </div>
     </section>
@@ -1543,7 +1600,7 @@
   <dialog id="lightbox">
     <div class="photo-dialog">
       <button class="close-photo" type="button" id="close-photo" aria-label="ປິດຮູບ" data-i18n-aria="closePhoto">×</button>
-      <img id="lightbox-img" src="images/iris.jpg" alt="ບັດປະກາດນ້ອງໄອລິສ" data-i18n-alt="lightboxAlt">
+      <img id="lightbox-img" alt="ບັດປະກາດນ້ອງໄອລິສ" data-i18n-alt="lightboxAlt">
     </div>
   </dialog>
 
@@ -2146,8 +2203,9 @@
 
     const musicButton = document.getElementById("music-toggle");
     const musicLabel = document.getElementById("music-label");
-    const music = new Audio("images/Baby%20Shark%20Dance.mp3");
-    music.preload = "auto";
+    const music = new Audio();
+    music.preload = "none";
+    music.src = "images/Baby%20Shark%20Dance.mp3";
     music.id = "invite-music";
     music.hidden = true;
     document.body.appendChild(music);
@@ -2190,7 +2248,6 @@
       music.play().catch(() => showMusic(false));
     });
     musicButton.addEventListener("click", () => setMusic(!musicOn));
-    setMusic(true);
     window.addEventListener("pointerdown", function nudge(event) {
       if (musicButton.contains(event.target)) return;
       if (!music.paused) {
@@ -2664,13 +2721,24 @@
         : "https://iris.lovestoblog.com/api/wishes.php";
 
     async function loadWishes() {
+      const opts = { priority: "low" };
+      let timer = 0;
+      if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+        opts.signal = AbortSignal.timeout(2000);
+      } else if (typeof AbortController !== "undefined") {
+        const controller = new AbortController();
+        opts.signal = controller.signal;
+        timer = setTimeout(() => controller.abort(), 2000);
+      }
       try {
-        const response = await fetch(wishesUrl);
+        const response = await fetch(wishesUrl, opts);
         if (!response.ok) throw new Error("load");
         renderWishes(await response.json());
       } catch (error) {
         renderWishes([]);
         showWishNote("wishServer");
+      } finally {
+        clearTimeout(timer);
       }
     }
 
@@ -2703,7 +2771,29 @@
       wishSubmit.disabled = false;
     });
 
-    loadWishes();
+    const inviteVideo = document.querySelector(".video-card video");
+    if (inviteVideo) {
+      const armPoster = () => {
+        const poster = inviteVideo.getAttribute("data-poster");
+        if (poster && !inviteVideo.getAttribute("poster")) inviteVideo.poster = poster;
+      };
+      if ("IntersectionObserver" in window) {
+        const videoWatch = new IntersectionObserver((entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          armPoster();
+          videoWatch.disconnect();
+        }, { rootMargin: "240px 0px" });
+        videoWatch.observe(inviteVideo);
+      } else {
+        armPoster();
+      }
+    }
+
+    window.addEventListener("load", () => {
+      const start = () => loadWishes();
+      if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 1200 });
+      else setTimeout(start, 400);
+    }, { once: true });
   </script>
 </body>
 </html>

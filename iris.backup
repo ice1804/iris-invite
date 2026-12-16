@@ -13,7 +13,7 @@
   <title>ໄອລິສ · ບັດເຊີນງານສູ່ຂວັນ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Noto+Sans+Lao+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Noto+Sans+Lao+Looped:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23c42b6a' d='M32 54s-18-11-24-22C4 24 8 14 18 14c6 0 10 4 14 9 4-5 8-9 14-9 10 0 14 10 10 18-6 11-24 22-24 22z'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -72,7 +72,7 @@
     }
 
     .hero {
-      padding: 28px 0 12px;
+      padding: 64px 0 12px;
     }
     .hero-grid {
       display: grid;
@@ -241,7 +241,9 @@
     }
     .btn:focus-visible,
     .dock a:focus-visible,
-    .shot:focus-visible {
+    .shot:focus-visible,
+    .lang-switch a:focus-visible,
+    .music-btn:focus-visible {
       outline: 3px solid #e7b3c8;
       outline-offset: 3px;
     }
@@ -859,7 +861,7 @@
     }
 
     @media (min-width: 880px) {
-      .hero { padding-top: 42px; }
+      .hero { padding-top: 72px; }
       .hero-grid {
         grid-template-columns: 1.05fr 0.95fr;
         gap: 56px;
@@ -883,7 +885,7 @@
     }
     @media (max-width: 879px) and (max-height: 980px) {
       .section { margin-top: 164px; }
-      .hero { padding-top: 12px; }
+      .hero { padding-top: 56px; }
       .crown { margin-bottom: 4px; }
       h1.iris { font-size: 60px; margin-top: 0; }
       .baby-name { margin-top: 2px; font-size: 18px; }
@@ -900,11 +902,94 @@
       .row strong { font-size: 18px; }
     }
 
+    html[lang="en"] body {
+      font-family: "Nunito", "Noto Sans Lao Looped", "Segoe UI", sans-serif;
+    }
+    html[lang|="zh"] body {
+      font-family: "Noto Sans SC", "Noto Sans Lao Looped", "Nunito", sans-serif;
+    }
+    html[lang="en"] .eyebrow {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    html[lang|="zh"] .eyebrow { letter-spacing: 0.04em; }
+    html[lang="en"] .dock small,
+    html[lang="en"] .section-head p,
+    html[lang="en"] .eyebrow-en,
+    html[lang="en"] .when-en {
+      font-family: "Noto Sans Lao Looped", sans-serif;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    html[lang="en"] .dock small {
+      max-width: 100%;
+      overflow: hidden;
+      font-size: 10px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    html[lang="en"] .row {
+      grid-template-columns: 8.4rem minmax(0, 1fr);
+    }
+    html[lang="en"] .row span { line-height: 1.25; }
+    .lang-bar {
+      position: fixed;
+      z-index: 60;
+      top: max(12px, env(safe-area-inset-top));
+      left: max(12px, env(safe-area-inset-left));
+      width: max-content;
+      max-width: calc(100% - 132px);
+      margin: 0;
+      pointer-events: none;
+    }
+    .lang-switch {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid rgba(201, 150, 46, 0.7);
+      border-radius: 999px;
+      background: rgba(255, 246, 250, 0.96);
+      box-shadow: 0 8px 20px rgba(190, 60, 120, 0.16);
+      font-family: "Noto Sans Lao Looped", "Noto Sans SC", "Nunito", sans-serif;
+    }
+    .lang-switch a {
+      border: 0;
+      background: transparent;
+      color: var(--rose-deep);
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1;
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lang-switch a[data-lang="lo"] { font-family: "Noto Sans Lao Looped", sans-serif; }
+    .lang-switch a[lang="zh-Hans"] { font-family: "Noto Sans SC", sans-serif; }
+    .lang-switch a[lang="en"] { font-family: "Nunito", sans-serif; letter-spacing: 0.04em; }
+    .lang-switch a[aria-current="page"] {
+      background: linear-gradient(180deg, #ff9ec8, #e85a96);
+      color: white;
+    }
+    @media (max-width: 360px) {
+      .lang-bar { left: 8px; }
+      .lang-switch { padding: 2px; }
+      .lang-switch a { padding: 0 7px; font-size: 12px; }
+      .music-btn { right: 8px; padding: 0 9px; }
+    }
     .music-btn {
       position: fixed;
-      z-index: 30;
+      z-index: 40;
       top: 18px;
-      right: 16px;
+      right: max(16px, env(safe-area-inset-right));
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -931,7 +1016,7 @@
     }
     .gift-float {
       position: relative;
-      z-index: 2;
+      z-index: 24;
       margin-top: 22px;
       display: inline-flex;
       align-items: center;
@@ -1125,7 +1210,7 @@
     }
 
     @media print {
-      .dock, .toast, .share, .btn, .lace, .music-btn, .gift-float, .floaters, .sky, .cat-stage, .cat.roam { display: none !important; }
+      .dock, .toast, .share, .btn, .lace, .music-btn, .lang-bar, .gift-float, .floaters, .sky, .cat-stage, .cat.roam { display: none !important; }
       body { background: white; padding: 0; }
       .card, .poster-frame, .arch-frame { box-shadow: none; }
     }
@@ -1144,9 +1229,16 @@
     <span class="back" style="--y:84%; --s:19px; --c:#ff8a3d; --d:11.5s; --delay:-1.5s"><i>🫧</i></span>
   </div>
   <header class="lace" id="home"></header>
+  <div class="lang-bar">
+    <nav class="lang-switch" id="lang-switch" data-i18n-aria="langLabel" aria-label="ເລືອກພາສາ">
+      <a href="lo/" data-lang="lo" hreflang="lo">ລາວ</a>
+      <a href="zh/" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+      <a href="en/" data-lang="en" lang="en" hreflang="en">EN</a>
+    </nav>
+  </div>
   <button class="music-btn" id="music-toggle" type="button" aria-pressed="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18V6l10-2v12"></path><circle cx="7" cy="18" r="2.4"></circle><circle cx="17" cy="16" r="2.4"></circle></svg>
-    <span id="music-label">ເປີດເພງ</span>
+    <span id="music-label" data-i18n="musicOff">ເປີດເພງ</span>
   </button>
 
   <main class="wrap">
@@ -1159,22 +1251,22 @@
             <path d="M8 30 H56" stroke="#c9962e" stroke-width="2" stroke-linecap="round"></path>
             <circle cx="32" cy="10" r="2.2" fill="#e21878"></circle>
           </svg>
-          <p class="eyebrow">ຂໍເຊີນຮ່ວມງານສູ່ຂວັນ</p>
-          <p class="eyebrow-en">You are invited to celebrate Iris</p>
+          <p class="eyebrow" data-i18n="eyebrow">ຂໍເຊີນຮ່ວມງານສູ່ຂວັນ</p>
+          <p class="eyebrow-en" data-i18n="eyebrowSub">You are invited to celebrate Iris</p>
           <h1 class="iris" id="iris-name">Iris</h1>
-          <p class="baby-name">ນ. ພອນໄພລິນ ພອນປະເສີດ (ໄອລິສ)</p>
+          <p class="baby-name" data-i18n="babyName">ນ. ພອນໄພລິນ ພອນປະເສີດ (ໄອລິສ)</p>
           <div class="when">
             <p class="when-day">19</p>
             <span class="when-rule" aria-hidden="true"></span>
             <div>
-              <p class="when-month">ທັນວາ</p>
-              <p class="when-en">December 2026</p>
+              <p class="when-month" data-i18n="whenMonth">ທັນວາ</p>
+              <p class="when-en" data-i18n="whenSub">December 2026</p>
             </div>
           </div>
-          <p class="glance"><strong>ເລີ່ມ 12:00</strong> · ວັນເສົາ</p>
+          <p class="glance"><strong data-i18n="glanceTime">ເລີ່ມ 12:00</strong> · <span data-i18n="glanceDay">ວັນເສົາ</span></p>
           <div class="hero-cta">
-            <a class="btn" href="#details">ເບິ່ງລາຍລະອຽດ</a>
-            <a class="btn secondary" href="#place">ນຳທາງໄປງານ</a>
+            <a class="btn" href="#details" data-i18n="ctaDetails">ເບິ່ງລາຍລະອຽດ</a>
+            <a class="btn secondary" href="#place" data-i18n="ctaMap">ນຳທາງໄປງານ</a>
           </div>
         </div>
 
@@ -1186,96 +1278,96 @@
               <circle cx="32" cy="8" r="2" fill="#e21878"></circle>
             </svg>
             <div class="arch">
-              <img src="images/iris-hero.jpg" alt="ບັດນ້ອງໄອລິສ">
+              <img src="images/iris-hero.jpg" alt="ບັດນ້ອງໄອລິສ" data-i18n-alt="heroAlt">
             </div>
           </figure>
-          <a class="gift-float" href="#gift">ອວຍພອນມັດແຂນ ໄອລິສ</a>
+          <a class="gift-float" href="#gift" data-i18n="giftFloat">ອວຍພອນມັດແຂນ ໄອລິສ</a>
         </div>
       </div>
     </section>
 
     <section class="section" id="details" aria-labelledby="details-title">
       <div class="section-head">
-        <h2 id="details-title">ລາຍລະອຽດ</h2>
-        <p>Details</p>
+        <h2 id="details-title" data-i18n="detailsTitle">ລາຍລະອຽດ</h2>
+        <p data-i18n="detailsSub">Details</p>
       </div>
       <div class="panel">
         <div class="card">
           <div class="row">
-            <span>ພິທີ</span>
-            <strong>ງານສູ່ຂວັນ</strong>
+            <span data-i18n="labelCeremony">ພິທີ</span>
+            <strong data-i18n="valueCeremony">ງານສູ່ຂວັນ</strong>
           </div>
           <div class="row">
-            <span>ວັນງານ</span>
-            <strong>19 ທັນວາ 2026</strong>
+            <span data-i18n="labelDate">ວັນງານ</span>
+            <strong data-i18n="valueDate">19 ທັນວາ 2026</strong>
           </div>
           <div class="row">
-            <span>ມື້ງານ</span>
-            <strong>ວັນເສົາ</strong>
+            <span data-i18n="labelDay">ມື້ງານ</span>
+            <strong data-i18n="valueDay">ວັນເສົາ</strong>
           </div>
           <div class="row">
-            <span>ເວລາງານ</span>
-            <strong>ເລີ່ມ 12:00<em>ຕອນແລງ · ເວລາລາວ</em></strong>
+            <span data-i18n="labelTime">ເວລາງານ</span>
+            <strong><span data-i18n="valueTime">ເລີ່ມ 12:00</span><em data-i18n="valueTimeNote">ຕອນແລງ · ເວລາລາວ</em></strong>
           </div>
           <div class="row">
-            <span>ຊື່</span>
-            <strong>ນ. ພອນໄພລິນ ພອນປະເສີດ</strong>
+            <span data-i18n="labelName">ຊື່</span>
+            <strong data-i18n="valueName">ນ. ພອນໄພລິນ ພອນປະເສີດ</strong>
           </div>
           <div class="row">
-            <span>ຊື່ຫຼິ້ນ</span>
-            <strong>ໄອລິສ (Iris)</strong>
+            <span data-i18n="labelNick">ຊື່ຫຼິ້ນ</span>
+            <strong data-i18n="valueNick">ໄອລິສ (Iris)</strong>
           </div>
           <div class="row" id="parents-row" hidden>
-            <span>ພໍ່ແມ່</span>
+            <span data-i18n="labelParents">ພໍ່ແມ່</span>
             <strong id="parents-value"></strong>
           </div>
           <div class="row">
-            <span>ວັນເກີດ</span>
-            <strong>10 ພະຈິກ 2026</strong>
+            <span data-i18n="labelBirth">ວັນເກີດ</span>
+            <strong data-i18n="valueBirth">10 ພະຈິກ 2026</strong>
           </div>
           <div class="row">
-            <span>ມື້ເກີດ</span>
-            <strong>ວັນອັງຄານ</strong>
+            <span data-i18n="labelBirthDay">ມື້ເກີດ</span>
+            <strong data-i18n="valueBirthDay">ວັນອັງຄານ</strong>
           </div>
           <div class="row">
-            <span>ເວລາເກີດ</span>
-            <strong>14:44 ໂມງ<em>ຕອນບ່າຍ · ເວລາລາວ</em></strong>
+            <span data-i18n="labelBirthTime">ເວລາເກີດ</span>
+            <strong><span data-i18n="valueBirthClock">14:44 ໂມງ</span><em data-i18n="valueBirthNote">ຕອນບ່າຍ · ເວລາລາວ</em></strong>
           </div>
           <div class="row">
-            <span>ນ້ຳໜັກ</span>
-            <strong>2,740 ກຣາມ<em>2.74 ກິໂລ</em></strong>
+            <span data-i18n="labelWeight">ນ້ຳໜັກ</span>
+            <strong><span data-i18n="valueWeight">2,740 ກຣາມ</span><em data-i18n="valueWeightNote">2.74 ກິໂລ</em></strong>
           </div>
           <div class="row">
-            <span>ອາຍຸ</span>
+            <span data-i18n="labelAge">ອາຍຸ</span>
             <strong id="age-value">1 ເດືອນ 1 ວັນ</strong>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="blessing" aria-label="ຄຳອວຍພອນ">
+    <section class="section" id="blessing" data-i18n-aria="blessingAria" aria-label="ຄຳອວຍພອນ">
       <div class="blessing">
         <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
-        <q>ຂໍອວຍພອນໃຫ້ນ້ອງໄອລິສ ເຕີບໂຕສົມບູນ ແຂງແຮງ ມີຄວາມສຸກ ແລະ ຖືກອ້ອມຮອບດ້ວຍຄວາມຮັກຂອງຄອບຄົວສະເໝີ</q>
+        <q data-i18n="blessingQuote">ຂໍອວຍພອນໃຫ້ນ້ອງໄອລິສ ເຕີບໂຕສົມບູນ ແຂງແຮງ ມີຄວາມສຸກ ແລະ ຖືກອ້ອມຮອບດ້ວຍຄວາມຮັກຂອງຄອບຄົວສະເໝີ</q>
         <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
       </div>
       <div class="gift-box" id="gift">
-        <h3>ໂອນເງິນມັດແຂນ</h3>
-        <p>ສະແກນ QR ເພື່ອໂອນເງິນມັດແຂນໃຫ້ນ້ອງໄອລິສ</p>
-        <img class="gift-qr" src="images/gift-qr.png" alt="LAO QR ສຳລັບໂອນເງິນມັດແຂນ">
+        <h3 data-i18n="giftTitle">ໂອນເງິນມັດແຂນ</h3>
+        <p data-i18n="giftText">ສະແກນ QR ເພື່ອໂອນເງິນມັດແຂນໃຫ້ນ້ອງໄອລິສ</p>
+        <img class="gift-qr" src="images/gift-qr.png" alt="LAO QR ສຳລັບໂອນເງິນມັດແຂນ" data-i18n-alt="giftAlt">
       </div>
       <form class="wish-form" id="wish-form">
-        <label for="wish-name">ຊື່ຜູ້ອວຍພອນ</label>
-        <input id="wish-name" name="name" maxlength="40" required autocomplete="name" placeholder="ຊື່ຂອງທ່ານ">
-        <label for="wish-text">ຄຳອວຍພອນໃຫ້ນ້ອງໄອລິສ</label>
-        <textarea id="wish-text" name="message" maxlength="280" required placeholder="ຂຽນຄຳອວຍພອນຢູ່ນີ້"></textarea>
-        <label class="btn secondary slip-pick" for="wish-slip">ອັບໂຫລດສະລິບ</label>
+        <label for="wish-name" data-i18n="wishNameLabel">ຊື່ຜູ້ອວຍພອນ</label>
+        <input id="wish-name" name="name" maxlength="40" required autocomplete="name" placeholder="ຊື່ຂອງທ່ານ" data-i18n-placeholder="wishNamePh">
+        <label for="wish-text" data-i18n="wishTextLabel">ຄຳອວຍພອນໃຫ້ນ້ອງໄອລິສ</label>
+        <textarea id="wish-text" name="message" maxlength="280" required placeholder="ຂຽນຄຳອວຍພອນຢູ່ນີ້" data-i18n-placeholder="wishTextPh"></textarea>
+        <label class="btn secondary slip-pick" for="wish-slip" data-i18n="slipButton">ອັບໂຫລດສະລິບ</label>
         <input id="wish-slip" name="slip" type="file" accept="image/png,image/jpeg,image/webp" hidden>
         <img id="slip-preview" class="slip-preview" alt="" hidden>
         <p class="slip-status" id="slip-status" hidden></p>
-        <label for="wish-amount" id="amount-label" hidden>ຈຳນວນເງິນ</label>
-        <input id="wish-amount" name="amount" inputmode="numeric" placeholder="ຈຳນວນເງິນ" hidden>
-        <button class="btn" type="submit">ສົ່ງຄຳອວຍພອນ</button>
+        <label for="wish-amount" id="amount-label" hidden data-i18n="amountLabel">ຈຳນວນເງິນ</label>
+        <input id="wish-amount" name="amount" inputmode="numeric" placeholder="ຈຳນວນເງິນ" data-i18n-placeholder="amountPh" hidden>
+        <button class="btn" type="submit" data-i18n="wishSubmit">ສົ່ງຄຳອວຍພອນ</button>
         <p class="wish-note" id="wish-note" hidden></p>
       </form>
       <div class="wish-list" id="wish-list" aria-live="polite"></div>
@@ -1283,51 +1375,51 @@
 
     <section class="section" id="place" aria-labelledby="place-title">
       <div class="section-head">
-        <h2 id="place-title">ສະຖານທີ່ຈັດງານ</h2>
-        <p>Venue</p>
+        <h2 id="place-title" data-i18n="placeTitle">ສະຖານທີ່ຈັດງານ</h2>
+        <p data-i18n="placeSub">Venue</p>
       </div>
       <div class="venue-stage" id="venue-stage">
         <div class="venue-card" id="venue-card">
-          <iframe title="ແຜນທີ່ສະຖານທີ່ງານສູ່ຂວັນໄອລິສ" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=18.021274,102.620006&amp;z=16&amp;t=k&amp;output=embed"></iframe>
+          <iframe title="ແຜນທີ່ສະຖານທີ່ງານສູ່ຂວັນໄອລິສ" data-i18n-title="mapTitle" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=18.021274,102.620006&amp;z=16&amp;t=k&amp;output=embed"></iframe>
         </div>
       </div>
       <div class="venue-info">
-        <p class="eyebrow">Plus Code · ວຽງຈັນ</p>
+        <p class="eyebrow" data-i18n="placeEyebrow">Plus Code · ວຽງຈັນ</p>
         <h3>2JCC+G22</h3>
         <p>18.021274, 102.620006</p>
-        <p class="venue-hint">ລາກນິ້ວເທິງແຜນທີ່ເພື່ອເອນມຸມ 3 ມິຕິ · ໃກ້ຮ້ານອາຫານ Le Palmier</p>
-        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=18.021274,102.620006&amp;travelmode=driving">ນຳທາງໄປງານ</a>
+        <p class="venue-hint" data-i18n="placeHint">ລາກນິ້ວເທິງແຜນທີ່ເພື່ອເອນມຸມ 3 ມິຕິ · ໃກ້ຮ້ານອາຫານ Le Palmier</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=18.021274,102.620006&amp;travelmode=driving" data-i18n="ctaMap">ນຳທາງໄປງານ</a>
       </div>
     </section>
 
     <section class="section" id="photos" aria-labelledby="photos-title">
       <div class="section-head">
-        <h2 id="photos-title">ຮູບພາບ</h2>
-        <p>Photos</p>
+        <h2 id="photos-title" data-i18n="photosTitle">ຮູບພາບ</h2>
+        <p data-i18n="photosSub">Photos</p>
       </div>
-      <p class="caption">ແຕະທີ່ຮູບເພື່ອເບິ່ງຂະໜາດໃຫຍ່</p>
+      <p class="caption" data-i18n="photosCaption">ແຕະທີ່ຮູບເພື່ອເບິ່ງຂະໜາດໃຫຍ່</p>
       <div class="features">
-        <button class="shot wide" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.14.jpeg" aria-label="ເບິ່ງຮູບຄົບ 1 ເດືອນ">
-          <img src="images/WhatsApp Image 2026-12-11 at 11.16.14.jpeg" alt="ນ້ອງໄອລິສ ຄົບ 1 ເດືອນ">
+        <button class="shot wide" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.14.jpeg" aria-label="ເບິ່ງຮູບຄົບ 1 ເດືອນ" data-i18n-aria="photoMonthAria">
+          <img src="images/WhatsApp Image 2026-12-11 at 11.16.14.jpeg" alt="ນ້ອງໄອລິສ ຄົບ 1 ເດືອນ" data-i18n-alt="photoMonthAlt">
         </button>
-        <button class="shot" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.15.jpeg" aria-label="ເບິ່ງຮູບຄອບຄົວ">
-          <img src="images/WhatsApp Image 2026-12-11 at 11.16.15.jpeg" alt="ນ້ອງໄອລິສ ກັບພໍ່ແມ່">
+        <button class="shot" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.15.jpeg" aria-label="ເບິ່ງຮູບຄອບຄົວ" data-i18n-aria="photoFamilyAria">
+          <img src="images/WhatsApp Image 2026-12-11 at 11.16.15.jpeg" alt="ນ້ອງໄອລິສ ກັບພໍ່ແມ່" data-i18n-alt="photoFamilyAlt">
         </button>
       </div>
       <div class="mosaic">
-        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.19.jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ"><img src="images/WhatsApp Image 2026-12-11 at 11.16.19.jpeg" alt="ນ້ອງໄອລິສ"></button>
-        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.18 (1).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ"><img src="images/WhatsApp Image 2026-12-11 at 11.16.18 (1).jpeg" alt="ນ້ອງໄອລິສ"></button>
-        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.18 (2).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ"><img src="images/WhatsApp Image 2026-12-11 at 11.16.18 (2).jpeg" alt="ນ້ອງໄອລິສ"></button>
-        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.18.jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ"><img src="images/WhatsApp Image 2026-12-11 at 11.16.18.jpeg" alt="ນ້ອງໄອລິສ"></button>
-        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.20 (1).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ"><img src="images/WhatsApp Image 2026-12-11 at 11.16.20 (1).jpeg" alt="ນ້ອງໄອລິສ"></button>
-        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.19 (1).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ"><img src="images/WhatsApp Image 2026-12-11 at 11.16.19 (1).jpeg" alt="ນ້ອງໄອລິສ"></button>
-        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.19 (2).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ"><img src="images/WhatsApp Image 2026-12-11 at 11.16.19 (2).jpeg" alt="ນ້ອງໄອລິສ"></button>
-        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.26.jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ"><img src="images/WhatsApp Image 2026-12-11 at 11.16.26.jpeg" alt="ນ້ອງໄອລິສ" style="object-position: center 68%"></button>
+        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.19.jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.19.jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt"></button>
+        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.18 (1).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.18 (1).jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt"></button>
+        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.18 (2).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.18 (2).jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt"></button>
+        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.18.jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.18.jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt"></button>
+        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.20 (1).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.20 (1).jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt"></button>
+        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.19 (1).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.19 (1).jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt"></button>
+        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.19 (2).jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.19 (2).jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt"></button>
+        <button class="tile" type="button" data-full="images/WhatsApp Image 2026-12-11 at 11.16.26.jpeg" aria-label="ເບິ່ງຮູບນ້ອງໄອລິສ" data-i18n-aria="photoIrisAria"><img src="images/WhatsApp Image 2026-12-11 at 11.16.26.jpeg" alt="ນ້ອງໄອລິສ" data-i18n-alt="photoIrisAlt" style="object-position: center 68%"></button>
       </div>
 
       <div class="section-head subhead" id="videos">
-        <h2>ວີດີໂອ</h2>
-        <p>Videos</p>
+        <h2 data-i18n="videosTitle">ວີດີໂອ</h2>
+        <p data-i18n="videosSub">Videos</p>
       </div>
       <div class="video-grid">
         <figure class="video-card">
@@ -1338,23 +1430,23 @@
 
     <section class="section share" id="share" aria-labelledby="share-title">
       <div class="section-head">
-        <h2 id="share-title">ແບ່ງປັນບັດເຊີນ</h2>
-        <p>Share the invitation</p>
+        <h2 id="share-title" data-i18n="shareHeading">ແບ່ງປັນບັດເຊີນ</h2>
+        <p data-i18n="shareSub">Share the invitation</p>
       </div>
-      <p class="share-help">ຄັດລອກຂໍ້ຄວາມແລ້ວວາງໃສ່ Facebook, LINE ຫຼື WhatsApp ໄດ້ເລີຍ</p>
+      <p class="share-help" data-i18n="shareHelp">ຄັດລອກຂໍ້ຄວາມແລ້ວວາງໃສ່ Facebook, LINE ຫຼື WhatsApp ໄດ້ເລີຍ</p>
       <div class="share-actions">
-        <button class="btn copy-btn" type="button" id="copy-invite">ຄັດລອກຂໍ້ຄວາມເຊີນ</button>
-        <button class="btn secondary" type="button" id="native-share" hidden>ແບ່ງປັນ</button>
+        <button class="btn copy-btn" type="button" id="copy-invite" data-i18n="copyInvite">ຄັດລອກຂໍ້ຄວາມເຊີນ</button>
+        <button class="btn secondary" type="button" id="native-share" hidden data-i18n="nativeShare">ແບ່ງປັນ</button>
         <a class="btn secondary" id="line-share" target="_blank" rel="noopener">LINE</a>
         <a class="btn secondary" id="wa-share" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </section>
 
-    <p class="footer">ງານສູ່ຂວັນ · ໄອລິສ · 2026</p>
+    <p class="footer" data-i18n="footer">ງານສູ່ຂວັນ · ໄອລິສ · 2026</p>
   </main>
 
-  <button class="cat roam" id="cat" type="button" aria-label="ແມວນ້ອຍ ຍ່າງອ້ອມຈໍ ຈຸ່ມເພື່ອຫຼິ້ນ">
-    <span class="meow" id="meow">ແມວ~</span>
+  <button class="cat roam" id="cat" type="button" aria-label="ແມວນ້ອຍ ຍ່າງອ້ອມຈໍ ຈຸ່ມເພື່ອຫຼິ້ນ" data-i18n-aria="catAria">
+    <span class="meow" id="meow" data-i18n="meow">ແມວ~</span>
     <span class="cat-body" id="cat-body">
       <svg viewBox="0 0 88 64" aria-hidden="true">
         <path class="tail" d="M20 38 C6 34 4 18 18 16" fill="none" stroke="#f4a8c4" stroke-width="5" stroke-linecap="round"></path>
@@ -1377,8 +1469,8 @@
     </span>
   </button>
   <div class="cat-stage" id="cat-stage">
-    <button class="pet bunny" id="bunny" type="button" aria-label="ກະຕ່າຍນ້ອຍ ກົດເພື່ອຫຼິ້ນ">
-      <span class="meow" id="bunny-say">ດຸກໆ</span>
+    <button class="pet bunny" id="bunny" type="button" aria-label="ກະຕ່າຍນ້ອຍ ກົດເພື່ອຫຼິ້ນ" data-i18n-aria="bunnyAria">
+      <span class="meow" id="bunny-say" data-i18n="bunnySay">ດຸກໆ</span>
       <span class="cat-body" id="bunny-body">
         <svg viewBox="0 0 72 68" aria-hidden="true">
           <ellipse class="ear a" cx="26" cy="20" rx="6" ry="15" fill="#fff7fb"></ellipse>
@@ -1397,8 +1489,8 @@
         </svg>
       </span>
     </button>
-    <button class="pet puppy" id="puppy" type="button" aria-label="ໝານ້ອຍ ກົດເພື່ອຫຼິ້ນ">
-      <span class="meow" id="puppy-say">ໂບໆ</span>
+    <button class="pet puppy" id="puppy" type="button" aria-label="ໝານ້ອຍ ກົດເພື່ອຫຼິ້ນ" data-i18n-aria="puppyAria">
+      <span class="meow" id="puppy-say" data-i18n="puppySay">ໂບໆ</span>
       <span class="cat-body" id="puppy-body">
         <svg viewBox="0 0 72 68" aria-hidden="true">
           <path class="tail" d="M16 40 C6 34 8 22 18 24" fill="none" stroke="#e39a4a" stroke-width="4" stroke-linecap="round"></path>
@@ -1417,31 +1509,31 @@
     </button>
   </div>
 
-  <nav class="dock" aria-label="ເມນູບັດເຊີນ">
+  <nav class="dock" data-i18n-aria="dockAria" aria-label="ເມນູບັດເຊີນ">
     <a href="#home" data-nav aria-current="page">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-8.5z"></path></svg>
-      <span>ໜ້າຫຼັກ</span>
-      <small>Home</small>
+      <span data-i18n="navHome">ໜ້າຫຼັກ</span>
+      <small data-i18n="navHomeSub">Home</small>
     </a>
     <a href="#details" data-nav>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"></path><path d="M4 6h.01M4 12h.01M4 18h.01"></path></svg>
-      <span>ລາຍລະອຽດ</span>
-      <small>Details</small>
+      <span data-i18n="navDetails">ລາຍລະອຽດ</span>
+      <small data-i18n="navDetailsSub">Details</small>
     </a>
     <a href="#photos" data-nav>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="m21 16-4.5-4.5L7 19"></path></svg>
-      <span>ຮູບພາບ</span>
-      <small>Photos</small>
+      <span data-i18n="navPhotos">ຮູບພາບ</span>
+      <small data-i18n="navPhotosSub">Photos</small>
     </a>
     <a href="#place" data-nav>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg>
-      <span>ແຜນທີ່</span>
-      <small>Map</small>
+      <span data-i18n="navMap">ແຜນທີ່</span>
+      <small data-i18n="navMapSub">Map</small>
     </a>
     <a href="#share" data-nav>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="12" r="2.2"></circle><circle cx="17" cy="7" r="2.2"></circle><circle cx="17" cy="17" r="2.2"></circle><path d="m8 11 7-3M8 13l7 3"></path></svg>
-      <span>ແບ່ງປັນ</span>
-      <small>Share</small>
+      <span data-i18n="navShare">ແບ່ງປັນ</span>
+      <small data-i18n="navShareSub">Share</small>
     </a>
   </nav>
 
@@ -1449,8 +1541,8 @@
 
   <dialog id="lightbox">
     <div class="photo-dialog">
-      <button class="close-photo" type="button" id="close-photo" aria-label="ປິດຮູບ">×</button>
-      <img id="lightbox-img" src="images/iris.jpg" alt="ບັດປະກາດນ້ອງໄອລິສ">
+      <button class="close-photo" type="button" id="close-photo" aria-label="ປິດຮູບ" data-i18n-aria="closePhoto">×</button>
+      <img id="lightbox-img" src="images/iris.jpg" alt="ບັດປະກາດນ້ອງໄອລິສ" data-i18n-alt="lightboxAlt">
     </div>
   </dialog>
 
@@ -1470,10 +1562,437 @@
     const BIRTH = new Date("2026-11-10T14:44:00+07:00");
     const extra = JSON.parse(document.getElementById("invite-config").textContent);
 
+    const I18N = {
+      lo: {
+        langLabel: "ເລືອກພາສາ",
+        metaTitle: "ໄອລິສ · ບັດເຊີນງານສູ່ຂວັນ",
+        metaDesc: "ບັດເຊີນງານສູ່ຂວັນ ນ. ພອນໄພລິນ ພອນປະເສີດ (ໄອລິສ) ເກີດວັນທີ 10 ພະຈິກ 2026 ເວລາ 14:44 ນ້ຳໜັກ 2,740 ກຣາມ",
+        musicOff: "ເປີດເພງ",
+        musicOn: "ປິດເພງ",
+        musicAriaOff: "ເປີດເພງ",
+        musicAriaOn: "ປິດເພງ",
+        eyebrow: "ຂໍເຊີນຮ່ວມງານສູ່ຂວັນ",
+        eyebrowSub: "You are invited to celebrate Iris",
+        babyName: "ນ. ພອນໄພລິນ ພອນປະເສີດ (ໄອລິສ)",
+        whenMonth: "ທັນວາ",
+        whenSub: "December 2026",
+        glanceTime: "ເລີ່ມ 12:00",
+        glanceDay: "ວັນເສົາ",
+        ctaDetails: "ເບິ່ງລາຍລະອຽດ",
+        ctaMap: "ນຳທາງໄປງານ",
+        heroAlt: "ບັດນ້ອງໄອລິສ",
+        giftFloat: "ອວຍພອນມັດແຂນ ໄອລິສ",
+        detailsTitle: "ລາຍລະອຽດ",
+        detailsSub: "Details",
+        labelCeremony: "ພິທີ",
+        valueCeremony: "ງານສູ່ຂວັນ",
+        labelDate: "ວັນງານ",
+        valueDate: "19 ທັນວາ 2026",
+        labelDay: "ມື້ງານ",
+        valueDay: "ວັນເສົາ",
+        labelTime: "ເວລາງານ",
+        valueTime: "ເລີ່ມ 12:00",
+        valueTimeNote: "ຕອນແລງ · ເວລາລາວ",
+        labelName: "ຊື່",
+        valueName: "ນ. ພອນໄພລິນ ພອນປະເສີດ",
+        labelNick: "ຊື່ຫຼິ້ນ",
+        valueNick: "ໄອລິສ (Iris)",
+        labelParents: "ພໍ່ແມ່",
+        labelBirth: "ວັນເກີດ",
+        valueBirth: "10 ພະຈິກ 2026",
+        labelBirthDay: "ມື້ເກີດ",
+        valueBirthDay: "ວັນອັງຄານ",
+        labelBirthTime: "ເວລາເກີດ",
+        valueBirthClock: "14:44 ໂມງ",
+        valueBirthNote: "ຕອນບ່າຍ · ເວລາລາວ",
+        labelWeight: "ນ້ຳໜັກ",
+        valueWeight: "2,740 ກຣາມ",
+        valueWeightNote: "2.74 ກິໂລ",
+        labelAge: "ອາຍຸ",
+        blessingAria: "ຄຳອວຍພອນ",
+        blessingQuote: "ຂໍອວຍພອນໃຫ້ນ້ອງໄອລິສ ເຕີບໂຕສົມບູນ ແຂງແຮງ ມີຄວາມສຸກ ແລະ ຖືກອ້ອມຮອບດ້ວຍຄວາມຮັກຂອງຄອບຄົວສະເໝີ",
+        giftTitle: "ໂອນເງິນມັດແຂນ",
+        giftText: "ສະແກນ QR ເພື່ອໂອນເງິນມັດແຂນໃຫ້ນ້ອງໄອລິສ",
+        giftAlt: "LAO QR ສຳລັບໂອນເງິນມັດແຂນ",
+        wishNameLabel: "ຊື່ຜູ້ອວຍພອນ",
+        wishNamePh: "ຊື່ຂອງທ່ານ",
+        wishTextLabel: "ຄຳອວຍພອນໃຫ້ນ້ອງໄອລິສ",
+        wishTextPh: "ຂຽນຄຳອວຍພອນຢູ່ນີ້",
+        slipButton: "ອັບໂຫລດສະລິບ",
+        amountLabel: "ຈຳນວນເງິນ",
+        amountPh: "ຈຳນວນເງິນ",
+        wishSubmit: "ສົ່ງຄຳອວຍພອນ",
+        placeTitle: "ສະຖານທີ່ຈັດງານ",
+        placeSub: "Venue",
+        mapTitle: "ແຜນທີ່ສະຖານທີ່ງານສູ່ຂວັນໄອລິສ",
+        placeEyebrow: "Plus Code · ວຽງຈັນ",
+        placeHint: "ລາກນິ້ວເທິງແຜນທີ່ເພື່ອເອນມຸມ 3 ມິຕິ · ໃກ້ຮ້ານອາຫານ Le Palmier",
+        photosTitle: "ຮູບພາບ",
+        photosSub: "Photos",
+        photosCaption: "ແຕະທີ່ຮູບເພື່ອເບິ່ງຂະໜາດໃຫຍ່",
+        photoMonthAria: "ເບິ່ງຮູບຄົບ 1 ເດືອນ",
+        photoMonthAlt: "ນ້ອງໄອລິສ ຄົບ 1 ເດືອນ",
+        photoFamilyAria: "ເບິ່ງຮູບຄອບຄົວ",
+        photoFamilyAlt: "ນ້ອງໄອລິສ ກັບພໍ່ແມ່",
+        photoIrisAria: "ເບິ່ງຮູບນ້ອງໄອລິສ",
+        photoIrisAlt: "ນ້ອງໄອລິສ",
+        videosTitle: "ວີດີໂອ",
+        videosSub: "Videos",
+        shareHeading: "ແບ່ງປັນບັດເຊີນ",
+        shareSub: "Share the invitation",
+        shareHelp: "ຄັດລອກຂໍ້ຄວາມແລ້ວວາງໃສ່ Facebook, LINE ຫຼື WhatsApp ໄດ້ເລີຍ",
+        copyInvite: "ຄັດລອກຂໍ້ຄວາມເຊີນ",
+        nativeShare: "ແບ່ງປັນ",
+        footer: "ງານສູ່ຂວັນ · ໄອລິສ · 2026",
+        catAria: "ແມວນ້ອຍ ຍ່າງອ້ອມຈໍ ຈຸ່ມເພື່ອຫຼິ້ນ",
+        bunnyAria: "ກະຕ່າຍນ້ອຍ ກົດເພື່ອຫຼິ້ນ",
+        puppyAria: "ໝານ້ອຍ ກົດເພື່ອຫຼິ້ນ",
+        meow: "ແມວ~",
+        bunnySay: "ດຸກໆ",
+        puppySay: "ໂບໆ",
+        dockAria: "ເມນູບັດເຊີນ",
+        navHome: "ໜ້າຫຼັກ",
+        navHomeSub: "Home",
+        navDetails: "ລາຍລະອຽດ",
+        navDetailsSub: "Details",
+        navPhotos: "ຮູບພາບ",
+        navPhotosSub: "Photos",
+        navMap: "ແຜນທີ່",
+        navMapSub: "Map",
+        navShare: "ແບ່ງປັນ",
+        navShareSub: "Share",
+        closePhoto: "ປິດຮູບ",
+        lightboxAlt: "ບັດປະກາດນ້ອງໄອລິສ",
+        ageSoon: "ກຳລັງຈະມາເຖິງ",
+        copyToast: "ຄັດລອກແລ້ວ ວາງໃສ່ແຊັດໄດ້ເລີຍ",
+        shareCard: "ບັດເຊີນງານສູ່ຂວັນ · ໄອລິສ",
+        shareTitle: "ບັດເຊີນງານສູ່ຂວັນ",
+        shareName: "ນ. ພອນໄພລິນ ພອນປະເສີດ (ໄອລິສ)",
+        shareWhen: "ງານວັນທີ 19 ທັນວາ 2026 (ວັນເສົາ)",
+        shareClock: "ເວລາ ເລີ່ມ 12:00",
+        shareBorn: "ເກີດວັນທີ 10 ພະຈິກ 2026 (ວັນອັງຄານ)",
+        shareBirthTime: "ເວລາ 14:44 ໂມງ",
+        shareWeight: "ນ້ຳໜັກ 2,740 ກຣາມ (2.74 ກິໂລ)",
+        shareParents: "ພໍ່ແມ່: ",
+        sharePlace: "ສະຖານທີ່: ",
+        shareNav: "ນຳທາງ: ",
+        vientiane: "ວຽງຈັນ",
+        wishEmpty: "ຍັງບໍ່ມີຄຳອວຍພອນ ຂຽນເປັນຄົນທຳອິດໄດ້ເລີຍ",
+        wishServer: "ເປີດບັດຜ່ານເຊີບເວີ ຄຳອວຍພອນຈຶ່ງຈະສະແດງໃຫ້ທຸກຄົນເຫັນຮ່ວມກັນ",
+        wishSent: "ສົ່ງແລ້ວ ທຸກຄົນເຫັນຄຳອວຍພອນນີ້ໄດ້",
+        wishFail: "ສົ່ງບໍ່ໄດ້ ລອງອີກຄັ້ງ",
+        slipBig: "ເລືອກຮູບສະລິບ ໄຟລ໌ນ້ອຍກວ່າ 8 MB",
+        slipReading: "ກຳລັງອ່ານຈຳນວນເງິນຈາກສະລິບ...",
+        slipMiss: "ອ່ານຈຳນວນເງິນບໍ່ພົບ ປ້ອນຈຳນວນເງິນເອງໄດ້",
+        slipFail: "ອ່ານສະລິບບໍ່ໄດ້ ປ້ອນຈຳນວນເງິນເອງໄດ້",
+        kipAmount: "ຈຳນວນເງິນ {n} ກີບ"
+      },
+      zh: {
+        langLabel: "选择语言",
+        metaTitle: "Iris · 拴线祝福礼请柬",
+        metaDesc: "诚邀您参加 Phonephailin Phonepaserth（Iris）的拴线祝福礼。2026年12月19日（星期六）12:00 开始。2026年11月10日 14:44 出生，体重 2,740 克。",
+        musicOff: "播放",
+        musicOn: "暂停",
+        musicAriaOff: "播放音乐",
+        musicAriaOn: "暂停音乐",
+        eyebrow: "诚邀您参加 Iris 的拴线祝福礼",
+        eyebrowSub: "You are invited to celebrate Iris",
+        babyName: "Phonephailin Phonepaserth（Iris）",
+        whenMonth: "十二月",
+        whenSub: "December 2026",
+        glanceTime: "12:00 开始",
+        glanceDay: "星期六",
+        ctaDetails: "查看详情",
+        ctaMap: "导航前往",
+        heroAlt: "Iris 的请柬",
+        giftFloat: "为 Iris 送上礼金",
+        detailsTitle: "详情",
+        detailsSub: "Details",
+        labelCeremony: "仪式",
+        valueCeremony: "拴线祝福礼",
+        labelDate: "日期",
+        valueDate: "2026年12月19日",
+        labelDay: "星期",
+        valueDay: "星期六",
+        labelTime: "时间",
+        valueTime: "12:00 开始",
+        valueTimeNote: "中午 · 老挝时间",
+        labelName: "姓名",
+        valueName: "Phonephailin Phonepaserth",
+        labelNick: "小名",
+        valueNick: "Iris（ໄອລິສ）",
+        labelParents: "父母",
+        labelBirth: "出生日期",
+        valueBirth: "2026年11月10日",
+        labelBirthDay: "出生星期",
+        valueBirthDay: "星期二",
+        labelBirthTime: "出生时间",
+        valueBirthClock: "14:44",
+        valueBirthNote: "下午 · 老挝时间",
+        labelWeight: "体重",
+        valueWeight: "2,740 克",
+        valueWeightNote: "2.74 公斤",
+        labelAge: "年龄",
+        blessingAria: "祝福",
+        blessingQuote: "谨祝小 Iris 健康长大、身强体健、幸福快乐，永远被家人的爱包围。",
+        giftTitle: "绑手礼金",
+        giftText: "请扫描二维码，为小 Iris 送上绑手礼金。",
+        giftAlt: "用于绑手礼金的 LAO QR 码",
+        wishNameLabel: "您的名字",
+        wishNamePh: "请输入您的名字",
+        wishTextLabel: "给小 Iris 的祝福",
+        wishTextPh: "在这里写下祝福",
+        slipButton: "上传转账截图",
+        amountLabel: "金额",
+        amountPh: "请输入金额",
+        wishSubmit: "送出祝福",
+        placeTitle: "举办地点",
+        placeSub: "Venue",
+        mapTitle: "Iris 拴线祝福礼地点地图",
+        placeEyebrow: "Plus Code · 万象",
+        placeHint: "在地图上拖动，可倾斜三维视角 · 餐厅 Le Palmier 附近",
+        photosTitle: "照片",
+        photosSub: "Photos",
+        photosCaption: "轻触照片，查看大图",
+        photoMonthAria: "查看满月照片",
+        photoMonthAlt: "Iris 满月",
+        photoFamilyAria: "查看全家福",
+        photoFamilyAlt: "Iris 和爸爸妈妈",
+        photoIrisAria: "查看 Iris 的照片",
+        photoIrisAlt: "Iris",
+        videosTitle: "视频",
+        videosSub: "Videos",
+        shareHeading: "分享请柬",
+        shareSub: "Share the invitation",
+        shareHelp: "复制文字后，可直接粘贴到 Facebook、LINE 或 WhatsApp。",
+        copyInvite: "复制邀请文字",
+        nativeShare: "分享",
+        footer: "拴线祝福礼 · Iris · 2026",
+        catAria: "小猫沿着屏幕走动，轻触可以逗它玩",
+        bunnyAria: "小兔子，轻触可以逗它玩",
+        puppyAria: "小狗狗，轻触可以逗它玩",
+        meow: "喵~",
+        bunnySay: "蹦蹦",
+        puppySay: "汪汪",
+        dockAria: "请柬菜单",
+        navHome: "首页",
+        navHomeSub: "Home",
+        navDetails: "详情",
+        navDetailsSub: "Details",
+        navPhotos: "照片",
+        navPhotosSub: "Photos",
+        navMap: "地图",
+        navMapSub: "Map",
+        navShare: "分享",
+        navShareSub: "Share",
+        closePhoto: "关闭照片",
+        lightboxAlt: "Iris 的出生喜报",
+        ageSoon: "即将到来",
+        copyToast: "已复制，可以粘贴到聊天里。",
+        shareCard: "拴线祝福礼请柬 · Iris",
+        shareTitle: "拴线祝福礼请柬",
+        shareName: "Phonephailin Phonepaserth（Iris）",
+        shareWhen: "2026年12月19日（星期六）",
+        shareClock: "12:00 开始",
+        shareBorn: "2026年11月10日（星期二）出生",
+        shareBirthTime: "14:44",
+        shareWeight: "体重 2,740 克（2.74 公斤）",
+        shareParents: "父母：",
+        sharePlace: "地点：",
+        shareNav: "导航：",
+        vientiane: "万象",
+        wishEmpty: "还没有祝福，欢迎写下第一条。",
+        wishServer: "请通过网站服务器打开请柬，祝福才会显示给大家。",
+        wishSent: "已送出，大家都能看到这条祝福。",
+        wishFail: "发送失败，请再试一次。",
+        slipBig: "请选择小于 8 MB 的转账截图。",
+        slipReading: "正在从截图读取金额……",
+        slipMiss: "没有识别到金额，您可以手动填写。",
+        slipFail: "无法读取截图，您可以手动填写金额。",
+        kipAmount: "金额 {n} 基普"
+      },
+      en: {
+        langLabel: "Language",
+        metaTitle: "Iris · Sou Khuan invitation",
+        metaDesc: "You are invited to the Sou Khuan blessing for Phonephailin Phonepaserth (Iris). Saturday 19 December 2026, starting at 12:00. Born 10 November 2026 at 14:44, weight 2,740 g.",
+        musicOff: "Play",
+        musicOn: "Pause",
+        musicAriaOff: "Play music",
+        musicAriaOn: "Pause music",
+        eyebrow: "You are invited to celebrate Iris",
+        eyebrowSub: "ຂໍເຊີນຮ່ວມງານສູ່ຂວັນ",
+        babyName: "Phonephailin Phonepaserth (Iris)",
+        whenMonth: "December",
+        whenSub: "ທັນວາ 2026",
+        glanceTime: "Starts 12:00",
+        glanceDay: "Saturday",
+        ctaDetails: "See the details",
+        ctaMap: "Directions",
+        heroAlt: "Iris’s invitation card",
+        giftFloat: "A blessing gift for Iris",
+        detailsTitle: "Details",
+        detailsSub: "ລາຍລະອຽດ",
+        labelCeremony: "Ceremony",
+        valueCeremony: "Sou Khuan blessing",
+        labelDate: "Date",
+        valueDate: "19 December 2026",
+        labelDay: "Day",
+        valueDay: "Saturday",
+        labelTime: "Time",
+        valueTime: "Starts 12:00",
+        valueTimeNote: "Noon · Laos time",
+        labelName: "Name",
+        valueName: "Phonephailin Phonepaserth",
+        labelNick: "Nickname",
+        valueNick: "Iris (ໄອລິສ)",
+        labelParents: "Parents",
+        labelBirth: "Date of birth",
+        valueBirth: "10 November 2026",
+        labelBirthDay: "Day of birth",
+        valueBirthDay: "Tuesday",
+        labelBirthTime: "Time of birth",
+        valueBirthClock: "14:44",
+        valueBirthNote: "Afternoon · Laos time",
+        labelWeight: "Weight",
+        valueWeight: "2,740 g",
+        valueWeightNote: "2.74 kg",
+        labelAge: "Age",
+        blessingAria: "Blessing",
+        blessingQuote: "May little Iris grow up healthy and strong, happy and whole, and always surrounded by her family’s love.",
+        giftTitle: "A blessing gift",
+        giftText: "Scan the QR code to send a blessing gift for little Iris.",
+        giftAlt: "LAO QR code for the blessing gift",
+        wishNameLabel: "Your name",
+        wishNamePh: "Your name",
+        wishTextLabel: "A wish for little Iris",
+        wishTextPh: "Write your wish here",
+        slipButton: "Upload transfer slip",
+        amountLabel: "Amount",
+        amountPh: "Amount",
+        wishSubmit: "Send wish",
+        placeTitle: "Venue",
+        placeSub: "ສະຖານທີ່",
+        mapTitle: "Map of Iris’s Sou Khuan venue",
+        placeEyebrow: "Plus Code · Vientiane",
+        placeHint: "Drag on the map to tilt the 3D view · Near Le Palmier restaurant",
+        photosTitle: "Photos",
+        photosSub: "ຮູບພາບ",
+        photosCaption: "Tap a photo to view it larger",
+        photoMonthAria: "View the one-month photo",
+        photoMonthAlt: "Iris at one month",
+        photoFamilyAria: "View the family photo",
+        photoFamilyAlt: "Iris with her parents",
+        photoIrisAria: "View a photo of Iris",
+        photoIrisAlt: "Iris",
+        videosTitle: "Videos",
+        videosSub: "ວີດີໂອ",
+        shareHeading: "Share the invitation",
+        shareSub: "ແບ່ງປັນບັດເຊີນ",
+        shareHelp: "Copy the message, then paste it into Facebook, LINE, or WhatsApp.",
+        copyInvite: "Copy invitation",
+        nativeShare: "Share",
+        footer: "Sou Khuan · Iris · 2026",
+        catAria: "Little cat walking around the screen. Tickle to play.",
+        bunnyAria: "Little bunny. Tap to play.",
+        puppyAria: "Little puppy. Tap to play.",
+        meow: "Meow~",
+        bunnySay: "Hop",
+        puppySay: "Woof",
+        dockAria: "Invitation menu",
+        navHome: "Home",
+        navHomeSub: "ໜ້າຫຼັກ",
+        navDetails: "Details",
+        navDetailsSub: "ລາຍລະອຽດ",
+        navPhotos: "Photos",
+        navPhotosSub: "ຮູບພາບ",
+        navMap: "Map",
+        navMapSub: "ແຜນທີ່",
+        navShare: "Share",
+        navShareSub: "ແບ່ງປັນ",
+        closePhoto: "Close photo",
+        lightboxAlt: "Iris’s birth announcement",
+        ageSoon: "Coming soon",
+        copyToast: "Copied. You can paste it into a chat.",
+        shareCard: "Sou Khuan invitation · Iris",
+        shareTitle: "Sou Khuan invitation",
+        shareName: "Phonephailin Phonepaserth (Iris)",
+        shareWhen: "Saturday, 19 December 2026",
+        shareClock: "Starts at 12:00",
+        shareBorn: "Born Tuesday, 10 November 2026",
+        shareBirthTime: "14:44",
+        shareWeight: "Weight 2,740 g (2.74 kg)",
+        shareParents: "Parents: ",
+        sharePlace: "Venue: ",
+        shareNav: "Directions: ",
+        vientiane: "Vientiane",
+        wishEmpty: "No wishes yet. Be the first to write one.",
+        wishServer: "Open the invitation on the website server so everyone can see the wishes together.",
+        wishSent: "Sent. Everyone can see this wish.",
+        wishFail: "Could not send. Please try again.",
+        slipBig: "Please choose a slip image under 8 MB.",
+        slipReading: "Reading the amount from the slip…",
+        slipMiss: "No amount found. You can enter it yourself.",
+        slipFail: "Could not read the slip. You can enter the amount yourself.",
+        kipAmount: "Amount {n} kip"
+      }
+    };
+
+    function langFromLocation() {
+      const match = location.pathname.match(/\/(lo|zh|en)(?:\/|$)/);
+      return match ? match[1] : "lo";
+    }
+
+    let lang = langFromLocation();
+
+    function t(key) {
+      const pack = I18N[lang] || I18N.lo;
+      return Object.prototype.hasOwnProperty.call(pack, key) ? pack[key] : I18N.lo[key];
+    }
+
+    function applyStatic() {
+      document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+      document.title = t("metaTitle");
+      const desc = document.querySelector('meta[name="description"]');
+      if (desc) desc.setAttribute("content", t("metaDesc"));
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        el.textContent = t(el.getAttribute("data-i18n"));
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+        el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+      });
+      document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+        el.alt = t(el.getAttribute("data-i18n-alt"));
+      });
+      document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+        el.title = t(el.getAttribute("data-i18n-title"));
+      });
+      document.querySelectorAll("#lang-switch a").forEach((link) => {
+        if (link.getAttribute("data-lang") === lang) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.setAttribute("href", location.pathname + link.getAttribute("href"));
+      });
+    }
+
+    function ageUnit(n, kind) {
+      if (lang === "zh") {
+        return n + { year: "岁", month: "个月", day: "天" }[kind];
+      }
+      if (lang === "en") {
+        const words = { year: ["year", "years"], month: ["month", "months"], day: ["day", "days"] };
+        return n + " " + words[kind][n === 1 ? 0 : 1];
+      }
+      return n + " " + { year: "ປີ", month: "ເດືອນ", day: "ວັນ" }[kind];
+    }
+
     function ageText(from, to) {
       let months = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
       let days = to.getDate() - from.getDate();
-      if (to < from) return "ກຳລັງຈະມາເຖິງ";
+      if (to < from) return t("ageSoon");
       if (days < 0) {
         months -= 1;
         days += new Date(to.getFullYear(), to.getMonth(), 0).getDate();
@@ -1481,12 +2000,13 @@
       const years = Math.floor(months / 12);
       months %= 12;
       const parts = [];
-      if (years) parts.push(years + " ປີ");
-      if (months) parts.push(months + " ເດືອນ");
-      if (days || parts.length === 0) parts.push(days + " ວັນ");
-      return parts.join(" ");
+      if (years) parts.push(ageUnit(years, "year"));
+      if (months) parts.push(ageUnit(months, "month"));
+      if (days || parts.length === 0) parts.push(ageUnit(days, "day"));
+      return parts.join(lang === "zh" ? "" : " ");
     }
 
+    applyStatic();
     document.getElementById("age-value").textContent = ageText(BIRTH, new Date());
 
     if (extra.parents) {
@@ -1496,20 +2016,23 @@
 
     function message() {
       const lines = [
-        "ບັດເຊີນງານສູ່ຂວັນ",
-        "ນ. ພອນໄພລິນ ພອນປະເສີດ (ໄອລິສ)",
+        t("shareTitle"),
+        t("shareName"),
         "",
-        "ງານວັນທີ 19 ທັນວາ 2026 (ວັນເສົາ)",
-        "ເວລາ ເລີ່ມ 12:00",
+        t("shareWhen"),
+        t("shareClock"),
         "",
-        "ເກີດວັນທີ 10 ພະຈິກ 2026 (ວັນອັງຄານ)",
-        "ເວລາ 14:44 ໂມງ",
-        "ນ້ຳໜັກ 2,740 ກຣາມ (2.74 ກິໂລ)"
+        t("shareBorn"),
+        t("shareBirthTime"),
+        t("shareWeight")
       ];
-      if (extra.parents) lines.push("ພໍ່ແມ່: " + extra.parents);
-      if (extra.venue) lines.push("ສະຖານທີ່: " + extra.venue);
+      if (extra.parents) lines.push(t("shareParents") + extra.parents);
+      if (extra.venue) {
+        const venue = lang === "lo" ? extra.venue : String(extra.venue).split("ວຽງຈັນ").join(t("vientiane"));
+        lines.push(t("sharePlace") + venue);
+      }
       if (extra.address) lines.push(extra.address);
-      lines.push("ນຳທາງ: https://www.google.com/maps/dir/?api=1&destination=18.021274,102.620006");
+      lines.push(t("shareNav") + "https://www.google.com/maps/dir/?api=1&destination=18.021274,102.620006");
       if (location.protocol === "https:") lines.push("", location.href);
       return lines.join("\n");
     }
@@ -1544,7 +2067,7 @@
         document.execCommand("copy");
         area.remove();
       }
-      showToast("ຄັດລອກແລ້ວ ວາງໃສ່ແຊັດໄດ້ເລີຍ");
+      showToast(t("copyToast"));
     }
 
     document.getElementById("copy-invite").addEventListener("click", copyMessage);
@@ -1565,7 +2088,7 @@
       nativeShare.hidden = false;
       nativeShare.addEventListener("click", async () => {
         try {
-          await navigator.share({ title: "ບັດເຊີນງານສູ່ຂວັນ · ໄອລິສ", text: message() });
+          await navigator.share({ title: t("shareCard"), text: message() });
         } catch (error) {
           if (error && error.name !== "AbortError") copyMessage();
         }
@@ -1577,7 +2100,7 @@
     document.querySelectorAll("[data-full]").forEach((button) => {
       button.addEventListener("click", () => {
         lightboxImg.src = button.getAttribute("data-full");
-        lightboxImg.alt = button.querySelector("img")?.alt || "ຮູບນ້ອງໄອລິສ";
+        lightboxImg.alt = button.querySelector("img")?.alt || t("photoIrisAlt");
         lightbox.showModal();
       });
     });
@@ -1587,7 +2110,11 @@
     });
 
     const navLinks = [...document.querySelectorAll("[data-nav]")];
-    const sections = navLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+    const sections = navLinks.map((link) => {
+      const href = link.getAttribute("href") || "";
+      const hash = href.slice(href.indexOf("#"));
+      return hash.startsWith("#") ? document.querySelector(hash) : null;
+    }).filter(Boolean);
     const linkBySection = new Map(sections.map((section, index) => [section, navLinks[index]]));
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
@@ -1633,7 +2160,8 @@
     function showMusic(on) {
       musicOn = on;
       musicButton.setAttribute("aria-pressed", on ? "true" : "false");
-      musicLabel.textContent = on ? "ປິດເພງ" : "ເປີດເພງ";
+      musicButton.setAttribute("aria-label", t(on ? "musicAriaOn" : "musicAriaOff"));
+      musicLabel.textContent = t(on ? "musicOn" : "musicOff");
     }
 
     function playFromCue() {
@@ -1675,11 +2203,42 @@
     });
 
     const catStage = document.getElementById("cat-stage");
+    const PET_LINES = {
+      lo: {
+        petCat: ["ກອກໆ~", "ເຈຍໆ ♥", "ຈຸ່ມອີກ~", "ແມວ ຮັກໄອລິສ"],
+        petBunny: ["ດຸກໆ", "ກະຕຸຍ ♥", "ຮັກໄອລິສ"],
+        petPuppy: ["ໂບໆ", "ຫາງສັ່ນ ♥", "ມາແລ້ວ"]
+      },
+      zh: {
+        petCat: ["喵~", "喵喵 ♥", "再挠挠~", "小猫爱 Iris"],
+        petBunny: ["蹦蹦", "小兔 ♥", "爱 Iris"],
+        petPuppy: ["汪汪", "摇尾巴 ♥", "我来啦"]
+      },
+      en: {
+        petCat: ["Meow~", "Meow ♥", "Tickle again~", "I love Iris"],
+        petBunny: ["Hop hop", "Bunny ♥", "Loves Iris"],
+        petPuppy: ["Woof", "Tail wag ♥", "I'm here"]
+      }
+    };
+
     const pets = [
-      { el: document.getElementById("cat"), body: document.getElementById("cat-body"), bubble: document.getElementById("meow"), lines: ["ກອກໆ~", "ເຈຍໆ ♥", "ຈຸ່ມອີກ~", "ແມວ ຮັກໄອລິສ"], x: 8, dir: 1, mode: "walk", t: 0, i: 0, w: 98, h: 86, speed: 1.35, along: 0, roam: true, tickle: false, mark: "♥" },
-      { el: document.getElementById("bunny"), body: document.getElementById("bunny-body"), bubble: document.getElementById("bunny-say"), lines: ["ດຸກໆ", "ກະຕຸຍ ♥", "ຮັກໄອລິສ"], x: 40, dir: -1, mode: "walk", t: 0, i: 0, w: 84, speed: 0.95, run: 2.3, hop: true, mark: "✿" },
-      { el: document.getElementById("puppy"), body: document.getElementById("puppy-body"), bubble: document.getElementById("puppy-say"), lines: ["ໂບໆ", "ຫາງສັ່ນ ♥", "ມາແລ້ວ"], x: 180, dir: 1, mode: "walk", t: 0, i: 0, w: 84, speed: 0.55, run: 2.4, spin: true, mark: "♥" }
+      { el: document.getElementById("cat"), body: document.getElementById("cat-body"), bubble: document.getElementById("meow"), lineKey: "petCat", lines: [], x: 8, dir: 1, mode: "walk", t: 0, i: 0, w: 98, h: 86, speed: 1.35, along: 0, roam: true, tickle: false, mark: "♥" },
+      { el: document.getElementById("bunny"), body: document.getElementById("bunny-body"), bubble: document.getElementById("bunny-say"), lineKey: "petBunny", lines: [], x: 40, dir: -1, mode: "walk", t: 0, i: 0, w: 84, speed: 0.95, run: 2.3, hop: true, mark: "✿" },
+      { el: document.getElementById("puppy"), body: document.getElementById("puppy-body"), bubble: document.getElementById("puppy-say"), lineKey: "petPuppy", lines: [], x: 180, dir: 1, mode: "walk", t: 0, i: 0, w: 84, speed: 0.55, run: 2.4, spin: true, mark: "♥" }
     ];
+
+    function syncPetLines() {
+      const pack = PET_LINES[lang] || PET_LINES.lo;
+      pets.forEach((pet) => {
+        const next = pack[pet.lineKey];
+        const prev = pet.lines;
+        const shown = pet.bubble.textContent;
+        const idx = prev.indexOf(shown);
+        pet.lines = next.slice();
+        if (idx >= 0) pet.bubble.textContent = next[idx];
+      });
+    }
+    syncPetLines();
 
     function placeRoamer(pet, now) {
       const w = pet.w;
@@ -1837,7 +2396,8 @@
     const wishNote = document.getElementById("wish-note");
 
     function wishTime(iso) {
-      return new Date(iso).toLocaleString("lo-LA", { timeZone: "Asia/Vientiane", dateStyle: "medium", timeStyle: "short" });
+      const locale = lang === "zh" ? "zh-CN" : lang === "en" ? "en-GB" : "lo-LA";
+      return new Date(iso).toLocaleString(locale, { timeZone: "Asia/Vientiane", dateStyle: "medium", timeStyle: "short" });
     }
 
     const wishFaces = ["🐰", "🐱", "🐶", "🐼", "🦊", "🐸", "🐨", "🦁", "🐵", "🦄", "🐥", "🐹", "🐷", "🐧", "🐬", "🦋", "🐝", "🌷", "🍓", "🎀", "⭐", "🧸", "🌙", "🎈"];
@@ -1869,12 +2429,14 @@
       ["#d0f0e8", "#f4fffb", "#d4f3ea", "#146858"]
     ];
 
+    let wishItems = [];
     function renderWishes(items) {
+      wishItems = items;
       wishList.replaceChildren();
       if (!items.length) {
         const empty = document.createElement("p");
         empty.className = "wish-empty";
-        empty.textContent = "ຍັງບໍ່ມີຄຳອວຍພອນ ຂຽນເປັນຄົນທຳອິດໄດ້ເລີຍ";
+        empty.textContent = t("wishEmpty");
         wishList.appendChild(empty);
         return;
       }
@@ -1922,7 +2484,7 @@
     function formatKip(value) {
       const amount = Number(String(value).replace(/[^\d.]/g, ""));
       if (!Number.isFinite(amount) || amount < 1) return "";
-      return "ຈຳນວນເງິນ " + Math.round(amount).toLocaleString("en-US") + " ກີບ";
+      return t("kipAmount").split("{n}").join(Math.round(amount).toLocaleString("en-US"));
     }
 
     function laoCore(text) {
@@ -1968,9 +2530,11 @@
       return null;
     }
 
-    function showWishNote(text) {
+    let wishNoteKey = "";
+    function showWishNote(key) {
+      wishNoteKey = key;
       wishNote.hidden = false;
-      wishNote.textContent = text;
+      wishNote.textContent = t(key);
     }
 
     const slipInput = document.getElementById("wish-slip");
@@ -1981,21 +2545,38 @@
     const wishSubmit = wishForm.querySelector("button[type=submit]");
     let slipImage = "";
     let slipBusy = false;
+    let slipMode = "";
+    let slipAmountValue = null;
 
-    function showSlipStatus(text) {
+    function showSlipStatus(key) {
+      slipMode = key;
+      slipAmountValue = null;
       slipStatus.hidden = false;
-      slipStatus.textContent = text;
+      slipStatus.textContent = t(key);
     }
 
     function showAmount(value) {
       amountLabel.hidden = false;
       amountInput.hidden = false;
       amountInput.value = value ? Math.round(value).toLocaleString("en-US") : "";
-      if (value) showSlipStatus(formatKip(value));
+      if (value) {
+        slipAmountValue = value;
+        slipMode = "amount";
+        slipStatus.hidden = false;
+        slipStatus.textContent = formatKip(value);
+      }
+    }
+
+    function refreshSlipStatus() {
+      if (slipStatus.hidden || !slipMode) return;
+      if (slipMode === "amount" && slipAmountValue) slipStatus.textContent = formatKip(slipAmountValue);
+      else if (slipMode !== "amount") slipStatus.textContent = t(slipMode);
     }
 
     function clearSlip() {
       slipImage = "";
+      slipMode = "";
+      slipAmountValue = null;
       slipPreview.hidden = true;
       slipPreview.removeAttribute("src");
       slipStatus.hidden = true;
@@ -2048,12 +2629,12 @@
       slipInput.value = "";
       if (!file) return;
       if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 8000000) {
-        showSlipStatus("ເລືອກຮູບສະລິບ ໄຟລ໌ນ້ອຍກວ່າ 8 MB");
+        showSlipStatus("slipBig");
         return;
       }
       slipBusy = true;
       wishSubmit.disabled = true;
-      showSlipStatus("ກຳລັງອ່ານຈຳນວນເງິນຈາກສະລິບ...");
+      showSlipStatus("slipReading");
       try {
         const drawn = await drawSlip(file);
         slipImage = drawn.photo;
@@ -2065,11 +2646,11 @@
         if (amount) showAmount(amount);
         else {
           showAmount("");
-          showSlipStatus("ອ່ານຈຳນວນເງິນບໍ່ພົບ ປ້ອນຈຳນວນເງິນເອງໄດ້");
+          showSlipStatus("slipMiss");
         }
       } catch (error) {
         showAmount("");
-        showSlipStatus("ອ່ານສະລິບບໍ່ໄດ້ ປ້ອນຈຳນວນເງິນເອງໄດ້");
+        showSlipStatus("slipFail");
       }
       slipBusy = false;
       wishSubmit.disabled = false;
@@ -2078,7 +2659,7 @@
     const wishesUrl = /^(localhost|127\.0\.0\.1)$/i.test(location.hostname)
       ? "/api/wishes"
       : /lovestoblog\.com$/i.test(location.hostname)
-        ? "api/wishes.php"
+        ? new URL("api/wishes.php", document.baseURI).href
         : "https://iris.lovestoblog.com/api/wishes.php";
 
     async function loadWishes() {
@@ -2088,7 +2669,7 @@
         renderWishes(await response.json());
       } catch (error) {
         renderWishes([]);
-        showWishNote("ເປີດບັດຜ່ານເຊີບເວີ ຄຳອວຍພອນຈຶ່ງຈະສະແດງໃຫ້ທຸກຄົນເຫັນຮ່ວມກັນ");
+        showWishNote("wishServer");
       }
     }
 
@@ -2113,10 +2694,10 @@
         if (!response.ok) throw new Error(data.error || "save");
         wishForm.reset();
         clearSlip();
-        showWishNote("ສົ່ງແລ້ວ ທຸກຄົນເຫັນຄຳອວຍພອນນີ້ໄດ້");
+        showWishNote("wishSent");
         renderWishes(data);
       } catch (error) {
-        showWishNote("ສົ່ງບໍ່ໄດ້ ລອງອີກຄັ້ງ");
+        showWishNote("wishFail");
       }
       wishSubmit.disabled = false;
     });

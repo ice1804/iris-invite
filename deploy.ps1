@@ -62,8 +62,11 @@ function Send-FtpCurl([string]$Local, [string]$RemoteRel) {
   Write-Host "OK $RemoteRel ($remoteSize bytes)"
 }
 
-# ensure api/ exists
+# ensure api/ and language directories exist
 & curl.exe -sS --ftp-pasv --netrc-file $Netrc -Q "MKD api" "ftp://ftpupload.net/htdocs/" 2>$null | Out-Null
+foreach ($dir in @("lo", "zh", "en")) {
+  & curl.exe -sS --ftp-pasv --netrc-file $Netrc -Q "MKD $dir" "ftp://ftpupload.net/htdocs/" 2>$null | Out-Null
+}
 
 $files = @(
   @{ L = "index.php"; R = "index.php" },
@@ -71,7 +74,10 @@ $files = @(
   @{ L = "iris.page.gz"; R = "iris.page.gz" },
   @{ L = "iris.backup"; R = "iris.backup" },
   @{ L = ".htaccess"; R = ".htaccess" },
-  @{ L = "api\wishes.php"; R = "api/wishes.php" }
+  @{ L = "api\wishes.php"; R = "api/wishes.php" },
+  @{ L = "lo\index.html"; R = "lo/index.html" },
+  @{ L = "zh\index.html"; R = "zh/index.html" },
+  @{ L = "en\index.html"; R = "en/index.html" }
 )
 foreach ($f in $files) {
   Send-FtpCurl (Join-Path $LocalRoot $f.L) $f.R

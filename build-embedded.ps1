@@ -53,3 +53,15 @@ $sb = New-Object System.Text.StringBuilder
 
 [System.IO.File]::WriteAllText($outPath, $sb.ToString(), [System.Text.UTF8Encoding]::new($false))
 Write-Host "Wrote $outPath ($((Get-Item $outPath).Length) bytes)"
+
+$htmlText = [System.IO.File]::ReadAllText($htmlPath, [System.Text.UTF8Encoding]::new($false))
+if ($htmlText -notmatch 'id="lang-switch"') { throw "index.html missing language switcher" }
+if ($htmlText.Contains("<base ")) { throw "root index.html must not include a base tag" }
+$langHtml = $htmlText.Replace('<meta charset="utf-8">', "<meta charset=`"utf-8`">`n  <base href=`"../`">")
+foreach ($code in @("lo", "zh", "en")) {
+  $dir = Join-Path $Root $code
+  New-Item -ItemType Directory -Force -Path $dir | Out-Null
+  $dest = Join-Path $dir "index.html"
+  [System.IO.File]::WriteAllText($dest, $langHtml, [System.Text.UTF8Encoding]::new($false))
+  Write-Host "Wrote $dest"
+}

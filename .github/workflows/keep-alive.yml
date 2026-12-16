@@ -31,6 +31,9 @@ jobs:
             ("api/wishes.php","api/wishes.php"),
             (".htaccess",".htaccess"),
             ("iris.page.gz","iris.page.gz"),
+            ("lo/index.html","lo/index.html"),
+            ("zh/index.html","zh/index.html"),
+            ("en/index.html","en/index.html"),
           ]
           # also sync plain html as helper
           files.append(("index.html","index.html"))

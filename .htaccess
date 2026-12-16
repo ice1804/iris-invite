@@ -3,6 +3,8 @@ DirectoryIndex index.php index.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Language pages are real directories. Leave /lo/, /zh/, and /en/ alone.
+  RewriteRule ^(lo|zh|en)(/|$) - [L]
   RewriteRule ^index\.html$ index.php [L]
   RewriteRule ^$ index.php [L]
   RewriteRule ^data(/|$) - [F,L]

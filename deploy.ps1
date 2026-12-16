@@ -64,7 +64,7 @@ function Send-FtpCurl([string]$Local, [string]$RemoteRel) {
 
 # ensure api/ and language directories exist
 & curl.exe -sS --ftp-pasv --netrc-file $Netrc -Q "MKD api" "ftp://ftpupload.net/htdocs/" 2>$null | Out-Null
-foreach ($dir in @("lo", "zh", "en")) {
+foreach ($dir in @("lo", "zh", "en", "fonts")) {
   & curl.exe -sS --ftp-pasv --netrc-file $Netrc -Q "MKD $dir" "ftp://ftpupload.net/htdocs/" 2>$null | Out-Null
 }
 
@@ -77,7 +77,20 @@ $files = @(
   @{ L = "api\wishes.php"; R = "api/wishes.php" },
   @{ L = "lo\index.html"; R = "lo/index.html" },
   @{ L = "zh\index.html"; R = "zh/index.html" },
-  @{ L = "en\index.html"; R = "en/index.html" }
+  @{ L = "en\index.html"; R = "en/index.html" },
+  @{ L = "images\iris-video-poster.jpg"; R = "images/iris-video-poster.jpg" },
+  @{ L = "images\gift-qr.png"; R = "images/gift-qr.png" },
+  @{ L = "images\Baby Shark Dance.mp3"; R = "images/Baby Shark Dance.mp3" },
+  @{ L = "images\WhatsApp Image 2026-12-11 at 11.16.19.jpeg"; R = "images/WhatsApp Image 2026-12-11 at 11.16.19.jpeg" },
+  @{ L = "images\WhatsApp Image 2026-12-11 at 11.16.18 (2).jpeg"; R = "images/WhatsApp Image 2026-12-11 at 11.16.18 (2).jpeg" },
+  @{ L = "images\WhatsApp Image 2026-12-11 at 11.16.18.jpeg"; R = "images/WhatsApp Image 2026-12-11 at 11.16.18.jpeg" },
+  @{ L = "fonts\noto-sans-lao-looped-lao.woff2"; R = "fonts/noto-sans-lao-looped-lao.woff2" },
+  @{ L = "fonts\noto-sans-lao-looped-latin.woff2"; R = "fonts/noto-sans-lao-looped-latin.woff2" },
+  @{ L = "fonts\noto-sans-sc.woff2"; R = "fonts/noto-sans-sc.woff2" },
+  @{ L = "fonts\noto-sans-sc-switch-700.woff2"; R = "fonts/noto-sans-sc-switch-700.woff2" },
+  @{ L = "fonts\nunito-latin.woff2"; R = "fonts/nunito-latin.woff2" },
+  @{ L = "fonts\cormorant-garamond-latin.woff2"; R = "fonts/cormorant-garamond-latin.woff2" },
+  @{ L = "fonts\great-vibes-latin.woff2"; R = "fonts/great-vibes-latin.woff2" }
 )
 foreach ($f in $files) {
   Send-FtpCurl (Join-Path $LocalRoot $f.L) $f.R
